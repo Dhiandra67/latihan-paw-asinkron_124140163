@@ -70,11 +70,6 @@ def ubah_matkul(kode: str, matkul: MatkulIn):
             return DATA[i]
     raise HTTPException(status_code=404, detail="Matkul tidak ditemukan")
 
-# GET /halo/{nama}
-@app.get("/halo/{nama}")
-def halo(nama: str):
-    return {"pesan": f"Halo, {nama}!"}
-
 @app.delete("/matkul/{kode}", status_code=204)
 def hapus_matkul(kode: str):
     for i, data in enumerate(DATA):
@@ -83,4 +78,8 @@ def hapus_matkul(kode: str):
             return Response(status_code=204)
     raise HTTPException(status_code=404, detail="Matkul tidak ditemukan")
 
+# GET /halo/{nama}
+@app.get("/halo/{nama}")
+def halo(nama: str):
+    return {"pesan": f"Halo, {nama}!"}
 # TODO tingkat 3: CORSMiddleware untuk http://localhost:3000
