@@ -9,6 +9,10 @@ with Session(engine) as db:
         db.add(Matkul(kode="IF25-21030", nama="Sistem Operasi", sks=3))
         db.commit()
 
+    if db.scalar(select(Matkul).where(Matkul.kode == "IF25-21040")) is None:
+        db.add(Matkul(kode="IF25-21040", nama="Struktur Data", sks=3))
+        # db.commit()
+
     hasil = db.scalars(
         select(Matkul).where(Matkul.sks == 3).order_by(Matkul.nama)
     ).all()
